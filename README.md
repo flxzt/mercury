@@ -29,16 +29,6 @@ cp -r themes/mercury/content content
 
 ### Site configuration
 
-Enable analytics with [Goatcounter](https://www.goatcounter.com/):
-
-```toml
-[extra.analytics]
-enabled = true
-goatcounter_user = "your_user"
-goatcounter_host = "goatcounter.com"    # default: goatcounter.com
-
-```
-
 Add a website favicon:
 
 ```toml
@@ -189,54 +179,55 @@ webapp = "/path/to/webapp/index.html
 ```
 
 
-### Shortcodes
+### Components
 
-To be able to write pages in raw HTML, use the `raw` shortcode:
+To be able to write pages in raw HTML, use the `raw` component:
 
 ```markdown
-{% raw() %}
+{% <raw> %}
 <ul>
     <li>Write</li>
     <li>raw</li>
     <li>HTML</li>
 </ul>
-{% end %}
+{% </raw> %}
 ```
 
-There is a gallery shortcode which searches the page directory for images and displays them as a foto gallery:
+There is a gallery component which searches the page directory for images and displays them as a photo gallery:
 
 ```markdown
-{{ gallery() }}
+{% <gallery/> %}
 ```
 
-To display a right-aligned floating text, use the `aside(width="<value>")` shortcode. Any valid css width value with its
-unit can be passed as a parameter.
-The shortcode has a body, so it has to be terminated with `{% end %}`. Usage:
+To display a right-aligned floating text, use the `aside` component.
+Any valid css width value with its unit can be passed as a parameter.
 
 ```markdown
-{% aside(width="50%") %}
+{% <aside width="50%"> %}
 Some related info
-{% end %}
+{% </aside> %}
 ```
 
-It can be useful to then break the flowing text manually. For this there is the `clear()` shortcode:
+It can be useful to then break the flowing text manually. For this there is the `clear` component:
 
 ```markdown
-{{ clear() }}
+{% <clear> %}
 ```
 
-To help with alignment, any content can be resized to be a specific width with `with_width(width="<value>")`:
+To help with alignment, any content can be resized to be a specific width with `with_width`:
 
 ```markdown
-{% with_width(width="50%") %}
+{% <with_width width="50%"> %}
 Content is maximum 50 percent!
-{% end %}
+{% </with_width> %}
 ```
 
 Write a caption with:
 
 ```markdown
-{{ caption(text="This is the caption text") }}
+{% <caption> %}
+This is the caption text
+{% </caption> %}
 ```
 
 ## Update NPM dependencies

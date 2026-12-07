@@ -1,12 +1,10 @@
-{% import "macros/macros.html" as macros %}
-
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     {# Site title #}
-    {% set current_path = current_path | default(value="/") %}
+    {% set page = get_page(path=current_path, allow_missing=true)  %}
     {% if current_path == "/" %}
     <title>
         {{ config.title | default(value="Home") }}
@@ -65,18 +63,6 @@
         <link href={{ get_url(path="/node_modules/@fontsource/roboto/latin.css") }} rel="stylesheet" />
         <link href={{ get_url(path="/node_modules/@fontsource/merriweather/latin.css") }} rel="stylesheet" />
         <link href={{ get_url(path="/node_modules/@fontsource/inconsolata/latin.css") }} rel="stylesheet" />
-    {% endif %}
-
-    {# Analytics #}
-    {% if config.extra.analytics.enabled and config.extra.analytics.goatcounter_user %}
-        {% set user = config.extra.analytics.goatcounter_user %}
-        {% set host = config.extra.analytics.goatcounter_host | default(value="goatcounter.com") %}
-
-        <script data-goatcounter="https://{{ user }}.{{ host }}/count" async src="{{ get_url(path="js/count.js") }}"></script>
-        <noscript>
-            {# EasyList blocks '.com/count?', so we have to use '.com//count' #}
-            <img src="https://{{ user }}.{{ host }}//count?p={{ current_path }}&t={{ page.title | default(value=config.title) }}">
-        </noscript>
     {% endif %}
 
     {# RSS #}

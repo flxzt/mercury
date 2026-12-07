@@ -10,7 +10,7 @@
             {%- set show_pages = section.pages -%}
         {% endif -%}
 
-        {{ macros::list_posts(pages=show_pages, n_pages=show_pages|length) }}
+        {{ <list_posts pages={show_pages} n_pages={show_pages|length}/> }}
     </main>
 
     {% if paginator %}

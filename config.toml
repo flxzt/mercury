@@ -10,9 +10,9 @@ taxonomies = [
     {name = "tags"},
 ]
 
-[markdown]
-highlight_code = true
-highlight_theme = "ayu-dark"
+[markdown.highlighting]
+light_theme = "ayu-light"
+dark_theme = "ayu-dark"
 
 [extra]
 favicon = "/images/favicon.svg"
@@ -34,11 +34,6 @@ socials = [
 ]
 
 custom_css = []
-
-[extra.analytics]
-enabled = false
-goatcounter_user = "your_user"
-goatcounter_host = "example.com"    # default= goatcounter.com
 
 [extra.footer]
 enabled = true
